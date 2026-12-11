@@ -1,0 +1,20 @@
+https://github.com/hidran/neuronai-php-course/tree/lesson/15-04-closing-what-we-built/exercises
+
+
+
+______________________________________________________________________________________________________________
+
+git checkout main && git pull
+git checkout feature/phpkb-4304-pautas-upload-pdf && git rebase main
+
+git checkout -b feature/phpkb-4304-pautas-upload-pdf
+git push -u origin feature/phpkb-4304-pautas-upload-pdf
+
+git checkout main && git pull
+git merge feature/phpkb-4304-pautas-upload-pdf
+git push
+
+voltar pra branch da feature
+git checkout feature/phpkb-4304-pautas-upload-pdf
+
+git add . && git commit -m "add files" && git push

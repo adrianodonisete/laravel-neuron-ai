@@ -1,0 +1,15 @@
+# Composer dependencies (recreated with `composer install`)
+/vendor/
+
+# Local environment and credentials; keep example templates shareable
+.env
+.env.*
+!.env.example
+
+# Local Claude Code settings
+/.claude/settings.local.json
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+desktop.ini

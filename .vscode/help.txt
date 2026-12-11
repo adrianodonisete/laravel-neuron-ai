@@ -1,5 +1,6 @@
 https://github.com/hidran/neuronai-php-course/tree/lesson/15-04-closing-what-we-built/exercises
 
+https://github.com/hidran/neuronai-php-course/blob/lesson/11-03b-vector-stores-and-retrieval/examples/ladder.php
 
 
 ______________________________________________________________________________________________________________
@@ -18,3 +19,5 @@ voltar pra branch da feature
 git checkout feature/phpkb-4304-pautas-upload-pdf
 
 git add . && git commit -m "config agent and tests" && git push
+
+

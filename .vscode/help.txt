@@ -17,4 +17,4 @@ git push
 voltar pra branch da feature
 git checkout feature/phpkb-4304-pautas-upload-pdf
 
-git add . && git commit -m "add config" && git push
+git add . && git commit -m "config agent and tests" && git push

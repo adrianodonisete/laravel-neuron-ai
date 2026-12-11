@@ -13,3 +13,7 @@
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# ignore pest and phpunit cache files
+/pest.phpunit.cache 
+.phpunit.cache/

@@ -18,6 +18,6 @@ git push
 voltar pra branch da feature
 git checkout feature/phpkb-4304-pautas-upload-pdf
 
-git add . && git commit -m "add new examples" && git push
+git add . && git commit -m "add examples" && git push
 
 

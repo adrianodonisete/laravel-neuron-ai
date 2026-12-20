@@ -1,6 +1,5 @@
 # IDE
 /.vscode
-/.vscode2
 
 # Composer dependencies (recreated with `composer install`)
 /vendor/
@@ -21,3 +20,6 @@ desktop.ini
 # ignore pest and phpunit cache files
 /pest.phpunit.cache 
 .phpunit.cache/
+
+# local storage
+/storage

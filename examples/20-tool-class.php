@@ -22,7 +22,7 @@ echo 'Test call: ' . $test('demo') . PHP_EOL;
  */
 $pdo = require __DIR__ . '/database.php';
 $tool = new CountMessagesTool($pdo);
-// $pdo->exec("INSERT INTO chat_messages (content) VALUES ('demo'), ('demo2'), ('demo3')"); // teste
+// $pdo->exec("INSERT INTO chat_messages (thread_id, content) VALUES ('tool-class', 'demo1'), ('tool-class', 'demo2'), ('tool-class', 'demo3')"); // teste
 $question = $argv[1] ?? 'How many messages are stored on thread bob?';
 $state = AssistantAgent::make($provider)
     ->addTool($tool)

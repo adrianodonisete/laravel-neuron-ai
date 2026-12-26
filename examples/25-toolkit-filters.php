@@ -19,24 +19,27 @@ use NeuronAI\Tools\Toolkits\Firecrawl\FirecrawlToolkit;
 
 $settings = require __DIR__ . '/bootstrap.php';
 $pdo = require __DIR__ . '/database.php';
+
 $math = CalculatorToolkit::make()
     ->only([EvaluateTool::class, MeanTool::class]);
 $project = new ProjectToolkit($pdo)
     ->exclude([CheckPackagesTool::class])
     ->add(new FindPackagesTool());
+
 // Listing only: the Firecrawl key is not needed to read the schemas.
 $web = FirecrawlToolkit::make('not-needed-for-listing')
     ->with(
         FirecrawlSearchTool::class,
         fn(ToolInterface $tool) => $tool->setName('firecrawl_search'),
     );
+
 if ($argc < 2) {
     foreach ([$math, $project, $web] as $kit) {
         $names = $kit->tools()
-            |> (fn(array $t) => array_map(
-                fn(ToolInterface $tool) => $tool->getName(),
-                $t,
-            ));
+        |> (fn(array $t) => array_map(
+            fn(ToolInterface $tool) => $tool->getName(),
+            $t,
+        ));
         echo count($names) . ' tools: '
             . implode(', ', $names) . PHP_EOL;
     }
@@ -46,11 +49,13 @@ if ($argc < 2) {
     }
     exit;
 }
+
 $provider = new ProviderFactory($settings)->create();
 $state = AssistantAgent::make($provider)
     ->addTool([$math, $project])
     ->setThreadId('toolkit-filters')
     ->chat(new UserMessage($argv[1]));
+
 foreach ($state->getSteps() as $step) {
     if ($step instanceof ToolCallMessage) {
         foreach ($step->getToolCalls() as $call) {

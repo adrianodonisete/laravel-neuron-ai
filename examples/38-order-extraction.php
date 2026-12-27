@@ -19,8 +19,12 @@ $fixtures = dirname(__DIR__) . '/fixtures/orders';
 $review = new OrderReview(Catalog::fromJsonFile(
     $fixtures . '/catalog.json',
 ));
+
 $cases = array_slice($argv, 1) ?: [
-    'complete', 'incomplete', 'wrong-total', 'malformed',
+    'complete',
+    'incomplete',
+    'wrong-total',
+    'malformed',
 ];
 foreach ($cases as $case) {
     echo "Case: {$case}" . PHP_EOL;
@@ -30,6 +34,7 @@ foreach ($cases as $case) {
             echo 'Violation: ' . $violation . PHP_EOL;
         }
     });
+
     try {
         $email = file_get_contents("{$fixtures}/{$case}.txt")
             ?: throw new RuntimeException("Missing email {$case}.");
@@ -53,6 +58,7 @@ foreach ($cases as $case) {
     } catch (AgentException $error) {
         echo 'Rules rejected after the retry.' . PHP_EOL;
     }
+
     echo "Case finished: {$case}" . PHP_EOL;
 }
 echo 'Persistence: not performed.' . PHP_EOL;

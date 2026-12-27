@@ -34,6 +34,5 @@ final readonly class Order
             required: false,
         )]
         public ?Address $deliveryAddress = null,
-    ) {
-    }
+    ) {}
 }
